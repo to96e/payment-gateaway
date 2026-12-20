@@ -1,0 +1,112 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+
+
+# ===== Maven =====
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== Java / JVM =====
+*.class
+*.log
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# ===== Spring Boot =====
+*.pid
+*.spring-boot*
+spring-shell.log
+
+# ===== PostgreSQL / БД =====
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+postgres-data/
+*.backup
+
+# ===== Flyway =====
+flyway.log
+*.flyway.log
+
+# ===== Docker =====
+# Локальные volumes / override-файлы
+compose.override.yaml
+compose.yaml
+.env
+.env.*
+!.env.example
+*.pid.lock
+.docker/
+volumes/
+
+# ===== Логи =====
+logs/
+log/
+
+# ===== ОС =====
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ===== IDE прочее =====
+*.code-workspace
+.settings/
+bin/
