@@ -1,15 +1,17 @@
 # Stage 1: сборка
-FROM eclipse-temurin:21-jdk AS build
-WORKDIR /payment-gateaway
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
-RUN ./mvnw -q dependency:go-offline
-COPY payment-gateaway ./payment-gateaway
-RUN ./mvnw -q package -DskipTests
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /payment-gateway
 
-# Stage 2: рантайм (только JRE, образ меньше)
+COPY pom.xml ./
+RUN mvn -q dependency:go-offline
+
+COPY src ./src
+RUN mvn -q package -DskipTests
+
+# Stage 2: рантайм (только JRE)
 FROM eclipse-temurin:21-jre
-WORKDIR /payment-gateaway
-COPY --from=build /payment-gateaway/target/*.jar payment-gateaway.jar
-EXPOSE 8080
+WORKDIR /payment-gateway
+
+COPY --from=build /payment-gateway/target/*.jar app.jar
+EXPOSE 8081
 ENTRYPOINT ["java", "-jar", "app.jar"]

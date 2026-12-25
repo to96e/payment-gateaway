@@ -12,7 +12,7 @@
     </parent>
 
     <groupId>com.onetarget</groupId>
-    <artifactId>payment-gateaway</artifactId>
+    <artifactId>payment-gateway</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>

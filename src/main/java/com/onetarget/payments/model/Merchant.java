@@ -1,6 +1,7 @@
 package com.onetarget.payments.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -9,6 +10,7 @@ import java.util.UUID;
 @Table(name = "merchant")
 public class Merchant {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
@@ -21,8 +23,10 @@ public class Merchant {
     @Column(name = "api_key_hash", nullable = false, length = 255)
     private String apiKeyHash;
 
+    @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
+
 
     public Merchant(){};
 

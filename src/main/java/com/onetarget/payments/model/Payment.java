@@ -1,6 +1,8 @@
 package com.onetarget.payments.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.sql.Date;
@@ -11,22 +13,23 @@ import java.util.UUID;
 @Table(name = "payment")
 public class Payment {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
-    @Column(name = "idempotenc_key", nullable = false, length = 255)
+    @Column(name = "idempotency_key", nullable = false, length = 255)
     private String idempotencyKey;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "merchant_id", nullable = false)
     private Merchant merchant;
 
-    @ManyToOne
-    @JoinColumn(name = "account_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "source_account_id", nullable = false)
     private Account sourceAccount;
 
-    @ManyToOne
-    @JoinColumn(name = "account_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "target_account_id", nullable = false)
     private Account targetAccount;
 
     @Column(name = "amount", nullable = false, precision = 19, scale = 4)
@@ -35,21 +38,26 @@ public class Payment {
     @Column(name = "currency", nullable = false, length = 3)
     private String currency;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    private String status;
+    private PaymentStatus status;
 
     @Column(name = "failure_reason", length = 255)
     private String failureReason;
 
-    @Column(name = "create_at", nullable = false)
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
+    @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
     public Payment(){};
 
-    public Payment(UUID id, String idempotencyKey, Merchant merchant, Account sourceAccount, Account targetAccount, BigDecimal amount, String currency, String status, String failureReason, OffsetDateTime created_at, OffsetDateTime updated_at) {
+    public Payment(UUID id, String idempotencyKey, Merchant merchant, Account sourceAccount,
+                   Account targetAccount, BigDecimal amount, String currency, PaymentStatus status,
+                   String failureReason, OffsetDateTime created_at, OffsetDateTime updated_at) {
         this.id = id;
         this.idempotencyKey = idempotencyKey;
         this.merchant = merchant;
@@ -119,11 +127,11 @@ public class Payment {
         this.currency = currency;
     }
 
-    public String getStatus() {
+    public PaymentStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(PaymentStatus status) {
         this.status = status;
     }
 

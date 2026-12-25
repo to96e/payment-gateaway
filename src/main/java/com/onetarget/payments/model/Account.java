@@ -1,39 +1,37 @@
 package com.onetarget.payments.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-@Entity
-@Table(name = "account")
-public class Account {
-    @Id
-    @Column(name = "id", nullable = false, updatable = false)
-    private UUID id;
+    @Entity
+    @Table(name = "account")
+    public class Account {
+        @Id
+        @GeneratedValue(strategy = GenerationType.UUID)
+        @Column(name = "id", nullable = false, updatable = false)
+        private UUID id;
 
-    @Column(name = "owner_id", nullable = false)
-    private UUID ownerId;
+        @Column(name = "owner_id", nullable = false)
+        private UUID ownerId;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "owner_type", nullable = false, length = 20)
-    private String ownerType;
+        @Enumerated(EnumType.STRING)
+        @Column(name = "owner_type", nullable = false, length = 20)
+        private OwnerType ownerType;
 
-    @Column(name = "currency", nullable = false, length = 3)
-    private String currency;
+        @Column(name = "currency", nullable = false, length = 3)
+        private String currency;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;
+        @CreationTimestamp
+        @Column(name = "created_at", nullable = false, updatable = false)
+        private OffsetDateTime createdAt;
 
-    @PrePersist
-    void PrePersist(){
-        if (id == null) id = UUID.randomUUID();
-        if (createdAt == null) createdAt = OffsetDateTime.now();
-    }
 
     public Account(){}
 
-    public Account(OffsetDateTime createdAt, String currency, String ownerType, UUID ownerId, UUID id) {
+    public Account(OffsetDateTime createdAt, String currency, OwnerType ownerType, UUID ownerId, UUID id) {
         this.createdAt = createdAt;
         this.currency = currency;
         this.ownerType = ownerType;
@@ -57,11 +55,11 @@ public class Account {
         this.ownerId = ownerId;
     }
 
-    public String getOwnerType() {
+    public OwnerType getOwnerType() {
         return ownerType;
     }
 
-    public void setOwnerType(String ownerType) {
+    public void setOwnerType(OwnerType ownerType) {
         this.ownerType = ownerType;
     }
 
