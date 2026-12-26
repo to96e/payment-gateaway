@@ -6,27 +6,27 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-    @Entity
-    @Table(name = "account")
-    public class Account {
-        @Id
-        @GeneratedValue(strategy = GenerationType.UUID)
-        @Column(name = "id", nullable = false, updatable = false)
-        private UUID id;
+@Entity
+@Table(name = "account")
+public class Account {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", nullable = false, updatable = false)
+    private UUID id;
 
-        @Column(name = "owner_id", nullable = false)
-        private UUID ownerId;
+    @Column(name = "owner_id", nullable = false)
+    private UUID ownerId;
 
-        @Enumerated(EnumType.STRING)
-        @Column(name = "owner_type", nullable = false, length = 20)
-        private OwnerType ownerType;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "owner_type", nullable = false, length = 20)
+    private OwnerType ownerType;
 
-        @Column(name = "currency", nullable = false, length = 3)
-        private String currency;
+    @Column(name = "currency", nullable = false, length = 3)
+    private String currency;
 
-        @CreationTimestamp
-        @Column(name = "created_at", nullable = false, updatable = false)
-        private OffsetDateTime createdAt;
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private OffsetDateTime createdAt;
 
 
     public Account(){}
